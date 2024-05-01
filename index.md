@@ -1,7 +1,7 @@
 ---
-title: "Section 13: Final Exam Prep"
+title: "Section 14: Final Exam Prep"
 author: Jed Rembold and Eric Roberts
-date: "Week of December 4th"
+date: "Week of April 29th"
 slideNumber: true
 theme: monokai
 highlightjs-theme: monokai
