@@ -27,23 +27,31 @@ cave = {
 }
 
 
-def player_smells_a_wumpus(world_data):
+def player_smells_a_wumpus(world_data: dict[str, int | list]) -> bool:
     """Returns true if a player is within two rooms of the wumpus in the
     given world configuration file.
-    """
-    player_room = world_data["player"]
-    wumpus_room = world_data["wumpus"]
-    rooms = world_data["connections"]
-    if player_room == wumpus_room:
-        return True
-    for adjoining_room in rooms[player_room]:
-        if adjoining_room == wumpus_room:  # one room away
-            return True
-        for second_adj_room in rooms[adjoining_room]:
-            if second_adj_room == wumpus_room:  # two rooms away
-                return True
-    return False
+    """ 
 
+
+
+
+
+def check_all_rooms():
+    """Just a function to check the player_smell_a_wumpus function in all rooms"""
+    rooms = range(1, 21)
+    smells = [
+        False, True, False, True, False, True, True, False, True, False, 
+        False, True, False, False, False, False, True, True, True, True
+    ]
+    for room, smell in zip(rooms, smells):
+        cave['player'] = room
+        translation = {True: "does", False: "does not"}
+        out = player_smells_a_wumpus(cave)
+        assert out == smell, f"Room {room} reports that the player {translation[out]} smell the wumpus but that is incorrect!"
+    print("The player's nose is keen, and they correctly smell the wumpus in all rooms!")
 
 if __name__ == "__main__":
     print(player_smells_a_wumpus(cave))
+
+    check_all_rooms()
+    

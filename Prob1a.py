@@ -1,6 +1,6 @@
 def mystery(x, y=10):
     z = len(x)
-    return puzzle(x, y) + puzzle(w[: enigma(z, 3)], y)
+    return puzzle(x, y) + puzzle(w[:enigma(z, 3)], y)
 
 
 def enigma(x, w):
