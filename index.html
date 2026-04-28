@@ -11,20 +11,25 @@
   <link rel="stylesheet" href="./js/revealjs/dist/reset.css">
   <link rel="stylesheet" href="./js/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
     div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list{list-style: none;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
     ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
       width: 0.8em;
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="./js/revealjs/../../css/theme/monokai.css" id="theme">
-  <link rel="stylesheet" href="./js/revealjs/../../css/highlight/monokai.css">
+  <link rel="stylesheet" href="./js/revealjs/../../css/theme/python_catppuccin.css" id="theme">
+  <link rel="stylesheet" href="./js/revealjs/../../css/highlight/catppuccin-mocha.css">
   <link rel="stylesheet" href="css/codetrace.css"/>
   <link rel="stylesheet" href="css/roberts.css"/>
 </head>
@@ -35,7 +40,7 @@
 <section id="title-slide">
   <h1 class="title">Section 13: Final Exam Prep</h1>
   <p class="author">Jed Rembold and Eric Roberts</p>
-  <p class="date">Week of December 4th</p>
+  <p class="date">Week of April 27th</p>
 <div class="titlelinks">
 <a title="Template Repo" href="https://github.com/rembold-cs151-master/Section13"><i class="fa-solid fa-folder-tree"></i></a>
 <a title="Template Zip"  href="https://github.com/rembold-cs151-master/Section13/zipball/master/"><i class="fa-solid fa-file-zipper"></i></a>
@@ -46,24 +51,25 @@
 <section id="problem-1a-tracing" class="slide level2">
 <h2>Problem 1a: Tracing</h2>
 <ul>
-<li>Trace the below function to determine its output</li>
-</ul>
+<li><p>Trace the below function to determine its output</p>
 <pre ><code class="mypython" style="max-height:850px; font-size:.8em">def mystery(x, y=10):
-  z = len(x)
-  return puzzle(x, y) + puzzle(w[:enigma(z, 3)], y)
+    z = len(x)
+    return puzzle(x, y) + puzzle(w[:enigma(z, 3)], y)
 
 def enigma(x, w):
-  return x - w ** 2
+    return x - w ** 2
 
 def puzzle(y, z):
-  return y[z:]
+    return y[z:]
 
 w = "gingerbread man"
-print(mystery(w, -3))</code></pre>
+print(mystery(w, -3))</code></pre></li>
+</ul>
 </section>
-<section id="problem-1a-pythontutor-trace" class="slide level2">
-<h2>Problem 1a: PythonTutor Trace</h2>
-<iframe width="1600" height="600" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=def%20mystery%28x,%20y%3D10%29%3A%0A%20%20z%20%3D%20len%28x%29%0A%20%20return%20puzzle%28x,%20y%29%20%2B%20puzzle%28w%5B%3Aenigma%28z,%203%29%5D,%20y%29%0A%0Adef%20enigma%28x,%20w%29%3A%0A%20%20return%20x%20-%20w%20**%202%0A%0Adef%20puzzle%28y,%20z%29%3A%0A%20%20return%20y%5Bz%3A%5D%0A%0Aw%20%3D%20%22gingerbread%20man%22%0Aprint%28mystery%28w,%20-3%29%29%0A&amp;codeDivHeight=400&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=false&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">
+<section id="problem-1a-pythontutor-trace" class="slide level2"
+data-background-color="white">
+<h2 data-background-color="white">Problem 1a: PythonTutor Trace</h2>
+<iframe width="1200" height="800" style="transform: scale(1.5); transform-origin: 0 0;" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=def%20mystery%28x,%20y%3D10%29%3A%0A%20%20z%20%3D%20len%28x%29%0A%20%20return%20puzzle%28x,%20y%29%20%2B%20puzzle%28w%5B%3Aenigma%28z,%203%29%5D,%20y%29%0A%0Adef%20enigma%28x,%20w%29%3A%0A%20%20return%20x%20-%20w%20**%202%0A%0Adef%20puzzle%28y,%20z%29%3A%0A%20%20return%20y%5Bz%3A%5D%0A%0Aw%20%3D%20%22gingerbread%20man%22%0Aprint%28mystery%28w,%20-3%29%29&amp;codeDivHeight=400&amp;codeDivWidth=350&amp;curInstr=0&amp;origin=opt-frontend.js&amp;py=3&amp;tryNestingObjects=true">
 </iframe>
 </section>
 <section id="problem-1b-tracing" class="slide level2">
@@ -90,9 +96,10 @@ A = f.cap()
 A.append(1)
 print(sum(f.cap()))</code></pre>
 </section>
-<section id="problem-1b-pythontutor-trace" class="slide level2">
-<h2>Problem 1b: PythonTutor Trace</h2>
-<iframe width="1600" height="600" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=class%20Frosty%3A%0A%20%20def%20__init__%28self,%20n,%20c%29%3A%0A%20%20%20%20self.wild%20%3D%20%5Bc%5D%0A%20%20%20%20self.n%20%3D%20n%0A%0A%20%20def%20snowball%28self,%20h%3D3%29%3A%0A%20%20%20%20self.n%20-%3D%20h%0A%20%20%20%20self.wild%20%2B%3D%20%5Bself.n%5D%0A%0A%20%20def%20cap%28self%29%3A%0A%20%20%20%20return%20self.wild%0A%0Af%20%3D%20Frosty%288,%2015%29%0Af.snowball%28%29%0Af.snowball%281%29%0AA%20%3D%20f.cap%28%29%0AA.append%281%29%0Aprint%28sum%28f.cap%28%29%29%29&amp;codeDivHeight=400&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=false&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">
+<section id="problem-1b-pythontutor-trace" class="slide level2"
+data-background-color="white">
+<h2 data-background-color="white">Problem 1b: PythonTutor Trace</h2>
+<iframe width="1200" height="800" frameborder="0" style="transform: scale(1.25); transform-origin: 0 0;" src="https://pythontutor.com/iframe-embed.html#code=class%20Frosty%3A%0A%20%20def%20__init__%28self,%20n,%20c%29%3A%0A%20%20%20%20self.wild%20%3D%20%5Bc%5D%0A%20%20%20%20self.n%20%3D%20n%0A%0A%20%20def%20snowball%28self,%20h%3D3%29%3A%0A%20%20%20%20self.n%20-%3D%20h%0A%20%20%20%20self.wild%20%2B%3D%20%5Bself.n%5D%0A%0A%20%20def%20cap%28self%29%3A%0A%20%20%20%20return%20self.wild%0A%0Af%20%3D%20Frosty%288,%2015%29%0Af.snowball%28%29%0Af.snowball%281%29%0AA%20%3D%20f.cap%28%29%0AA.append%281%29%0Aprint%28sum%28f.cap%28%29%29%29&amp;codeDivHeight=400&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=false&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">
 </iframe>
 </section>
 <section id="problem-2-fundamentals" class="slide level2">

@@ -1,10 +1,10 @@
 ---
 title: "Section 13: Final Exam Prep"
 author: Jed Rembold and Eric Roberts
-date: "Week of December 4th"
+date: "Week of April 27th"
 slideNumber: true
-theme: monokai
-highlightjs-theme: monokai
+theme: python_catppuccin
+highlightjs-theme: catppuccin-mocha
 width: 1920
 height: 1080
 transition: fade
@@ -18,23 +18,24 @@ content_url: https://github.com/rembold-cs151-master/Section13
 ## Problem 1a: Tracing
 - Trace the below function to determine its output
 
-```{.mypython style='max-height:850px; font-size:.8em'}
-def mystery(x, y=10):
-  z = len(x)
-  return puzzle(x, y) + puzzle(w[:enigma(z, 3)], y)
+  ```{.mypython style='max-height:850px; font-size:.8em'}
+  def mystery(x, y=10):
+      z = len(x)
+      return puzzle(x, y) + puzzle(w[:enigma(z, 3)], y)
 
-def enigma(x, w):
-  return x - w ** 2
+  def enigma(x, w):
+      return x - w ** 2
 
-def puzzle(y, z):
-  return y[z:]
+  def puzzle(y, z):
+      return y[z:]
 
-w = "gingerbread man"
-print(mystery(w, -3))
-```
+  w = "gingerbread man"
+  print(mystery(w, -3))
+  ```
 
-## Problem 1a: PythonTutor Trace
-<iframe width="1600" height="600" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=def%20mystery%28x,%20y%3D10%29%3A%0A%20%20z%20%3D%20len%28x%29%0A%20%20return%20puzzle%28x,%20y%29%20%2B%20puzzle%28w%5B%3Aenigma%28z,%203%29%5D,%20y%29%0A%0Adef%20enigma%28x,%20w%29%3A%0A%20%20return%20x%20-%20w%20**%202%0A%0Adef%20puzzle%28y,%20z%29%3A%0A%20%20return%20y%5Bz%3A%5D%0A%0Aw%20%3D%20%22gingerbread%20man%22%0Aprint%28mystery%28w,%20-3%29%29%0A&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=false&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe>
+## Problem 1a: PythonTutor Trace {background-color=white}
+
+<iframe width="1200" height="800" style="transform: scale(1.5); transform-origin: 0 0;" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=def%20mystery%28x,%20y%3D10%29%3A%0A%20%20z%20%3D%20len%28x%29%0A%20%20return%20puzzle%28x,%20y%29%20%2B%20puzzle%28w%5B%3Aenigma%28z,%203%29%5D,%20y%29%0A%0Adef%20enigma%28x,%20w%29%3A%0A%20%20return%20x%20-%20w%20**%202%0A%0Adef%20puzzle%28y,%20z%29%3A%0A%20%20return%20y%5Bz%3A%5D%0A%0Aw%20%3D%20%22gingerbread%20man%22%0Aprint%28mystery%28w,%20-3%29%29&codeDivHeight=400&codeDivWidth=350&curInstr=0&origin=opt-frontend.js&py=3&tryNestingObjects=true"> </iframe>
 
 ## Problem 1b: Tracing
 - What is printed at the end?
@@ -60,8 +61,8 @@ A.append(1)
 print(sum(f.cap()))
 ```
 
-## Problem 1b: PythonTutor Trace
-<iframe width="1600" height="600" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=class%20Frosty%3A%0A%20%20def%20__init__%28self,%20n,%20c%29%3A%0A%20%20%20%20self.wild%20%3D%20%5Bc%5D%0A%20%20%20%20self.n%20%3D%20n%0A%0A%20%20def%20snowball%28self,%20h%3D3%29%3A%0A%20%20%20%20self.n%20-%3D%20h%0A%20%20%20%20self.wild%20%2B%3D%20%5Bself.n%5D%0A%0A%20%20def%20cap%28self%29%3A%0A%20%20%20%20return%20self.wild%0A%0Af%20%3D%20Frosty%288,%2015%29%0Af.snowball%28%29%0Af.snowball%281%29%0AA%20%3D%20f.cap%28%29%0AA.append%281%29%0Aprint%28sum%28f.cap%28%29%29%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=false&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe>
+## Problem 1b: PythonTutor Trace {background-color=white}
+<iframe width="1200" height="800" frameborder="0" style="transform: scale(1.25); transform-origin: 0 0;" src="https://pythontutor.com/iframe-embed.html#code=class%20Frosty%3A%0A%20%20def%20__init__%28self,%20n,%20c%29%3A%0A%20%20%20%20self.wild%20%3D%20%5Bc%5D%0A%20%20%20%20self.n%20%3D%20n%0A%0A%20%20def%20snowball%28self,%20h%3D3%29%3A%0A%20%20%20%20self.n%20-%3D%20h%0A%20%20%20%20self.wild%20%2B%3D%20%5Bself.n%5D%0A%0A%20%20def%20cap%28self%29%3A%0A%20%20%20%20return%20self.wild%0A%0Af%20%3D%20Frosty%288,%2015%29%0Af.snowball%28%29%0Af.snowball%281%29%0AA%20%3D%20f.cap%28%29%0AA.append%281%29%0Aprint%28sum%28f.cap%28%29%29%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=false&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe>
 
 ## Problem 2: Fundamentals
 - The Racamán sequence starts at 0, termed $a_0$
